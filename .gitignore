@@ -1,0 +1,9 @@
+dist/
+node_modules/
+src/resources/js/data_channel/firebase_config.js
+src/resources/js/quick_match/quick_match_server_url.js
+turn_servers.js
+analytics.html
+.firebase/
+yarn.lock
+

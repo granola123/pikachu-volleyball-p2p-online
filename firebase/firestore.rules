@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // WebRTC 시그널링용 임시 방 문서. 방 연결 후 클라이언트가 삭제합니다.
+    match /rooms/{roomId} {
+      allow read, write: if true;
+
+      match /{subcollection}/{document=**} {
+        allow read, write: if true;
+      }
+    }
+  }
+}

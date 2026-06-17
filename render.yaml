@@ -1,0 +1,13 @@
+# Render.com 배포 설정 — WebSocket 릴레이 서버
+# https://dashboard.render.com 에서 "New Blueprint"로 이 저장소를 연결하세요.
+services:
+  - type: web
+    name: pikachu-volleyball-relay
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node relay/server.mjs
+    envVars:
+      - key: RELAY_PORT
+        value: 10000
+    healthCheckPath: /
